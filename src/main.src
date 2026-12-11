@@ -1,0 +1,17 @@
+unittest = {
+    "_tests": {},
+    "print": @print,
+    "mock": [
+        "print",
+        "user_input"
+    ]
+}
+
+unittest.run_tests = function
+    for i in self.mock
+        globals[i] = function(a,b,c,d,e,f,g,h,i,j,k); end function
+    end for
+
+    self.print(globals)
+    self.print(self)
+end function
